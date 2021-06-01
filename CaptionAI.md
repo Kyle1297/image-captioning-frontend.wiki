@@ -1,5 +1,3 @@
-# CaptionAI
-
 A fullstack, computer vision and natural language processing web application that allows users, authenticated or otherwise, to automatically caption images and view them immediately online, either publicly or privately.
 
 www.techwithkyle.com
@@ -27,11 +25,14 @@ It is currently hosted on AWS using the following services:
 - CloudFront -> content delivery network (CDN) to host and cache static content from S3 and link the backend api and admin
 - CloudFormation -> infrastructure as code
 
-Feel free to review the above setup with the following AWS IAM guest read-only credientials:
+### Read-only guest IAM credentials
+
+Feel free to review the above setup with the following AWS IAM guest read-only credentials:
 
 - Account ID: 396432430368
 - Username: Guest
 - Password: RuKU06^Nn[7tQt|
+- Region: ap-southeast-2
 
 ## Infrastructure and technologies
 
@@ -86,7 +87,7 @@ For development, simply fork the frontend repository and perform "npm install" a
 
 Any changes to the dev database will not persist upon container restart. This is intentional to allow developers to be as disruptive as they like to the dev database without lasting consequences (perfect for development and testing).
 
-To set-up a dev database from pre-existing data, simply place a postgres sql backup file in the 'dev/db_db_backup/' folder, labeled as 'db_backup.sql'. This database file will then be used as the starting dev database on every container restart.
+To set-up a dev database from pre-existing data, simply place a postgres sql backup file in the 'dev/db_db_backup/' folder, labeled as 'db_backup.sql' (you can use the 'make pg_dump' command for this). This database file will then be used as the starting dev database on every container restart.
 
 #### Image upload and captioner
 
@@ -123,4 +124,7 @@ Once this is all done, you should be able to successfullly deploy your app at yo
 - Compress all images upon upload to S3 through lambda function
 - Train AI model on much larger database
 - Split Daphne to only handle websocket while gunicorn handles HTTP
+- Create CaptionAI's T&C page
+- Enable automatic emailing, including 'Forgot my password', using Celery and AWS SES
+- Setup social login/registration
 - More thorough testing
